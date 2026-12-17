@@ -6,7 +6,7 @@
   // aparece — a calculadora em si não grava nada no banco.
 
   function showView(name) {
-    ["loading", "setup", "auth", "calc"].forEach(function (v) {
+    ["loading", "setup", "offline", "auth", "calc"].forEach(function (v) {
       var el = document.getElementById("view-" + v);
       if (el) el.hidden = v !== name;
     });
@@ -15,6 +15,14 @@
   /* ============ configuração do Supabase ============ */
   if (!window.DB.isConfigured) {
     showView("setup");
+    return;
+  }
+
+  // A biblioteca do login não carregou (sem internet, CDN fora do ar): avisa
+  // em vez de ficar carregando pra sempre.
+  if (window.DB.libMissing) {
+    document.getElementById("btn-retry").addEventListener("click", function () { window.location.reload(); });
+    showView("offline");
     return;
   }
 
