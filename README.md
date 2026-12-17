@@ -13,6 +13,10 @@ A calculadora usa **o mesmo login do Fluxo de Caixa**: mesmo projeto Supabase e 
 - **Recuperação de senha:** o link do e-mail volta para a página onde o pedido foi feito. No painel do Supabase, em *Authentication → URL Configuration → Redirect URLs*, a URL da calculadora precisa estar na lista, senão o Supabase manda o aluno para a *Site URL* (o Fluxo de Caixa).
 - **Continuar com o Google:** o botão no alto de entrar e de criar conta entra com a conta do Google (quem ainda não tem conta ganha uma na hora, com o nome do Google). Ele volta para a calculadora pelo mesmo caminho da recuperação de senha, então depende da mesma lista de *Redirect URLs*. Além disso, o Google precisa estar ligado em **Authentication → Sign In / Providers → Google**, com o Client ID e o Client Secret de um cliente OAuth do Google Cloud (que tem que ter `https://xorqsuqjmvkyzgagdxfz.supabase.co/auth/v1/callback` em *URIs de redirecionamento autorizados*). Enquanto ele estiver desligado, o botão só avisa que o login com o Google ainda não está disponível.
 
+A tela de entrar tem dois lados. Num fica a **capa**, que é só deste sistema: o nome, um título, uma frase, dois celulares com telas de verdade e uma figura. No outro, o **cartão de entrar**, igual em todos os sistemas. O visual é o `frontend/css/login.css`, uma **cópia idêntica em todos**: o que mudar num, copie pros outros. Os textos ficam no `index.html` (`class="auth__intro capa"`), e as imagens, em `frontend/img/login/`: `financeira-…` (`-1` é o celular da frente, `-2` o de trás, cada um no claro e no escuro, e `-figura`). Os celulares são fotos das telas: se uma delas mudar muito, troque o arquivo por uma foto nova, com o mesmo nome e o mesmo tamanho.
+
+Se a biblioteca do login não carregar (sem internet, por exemplo), aparece a tela "Não deu para carregar o login", com o botão de tentar de novo.
+
 ## As cinco calculadoras
 
 Todas saem da mesma igualdade — juros compostos com depósito no fim de cada período (série postecipada):
@@ -81,6 +85,9 @@ frontend/
   js/app.js                validação, eventos, abas, tema — liga as calculadoras à página
   js/session.js            roteamento por sessão: carregando, login ou calculadora
   img/                     logos e favicon
+  css/login.css            a tela de entrar (a mesma em todos os sistemas)
+  img/login/               as imagens da capa da tela de entrar
+  img/link-*.jpg           a imagem da prévia do link (WhatsApp)
 backend/
   js/finance.js            as 5 funções puras (sem DOM)
 ```
