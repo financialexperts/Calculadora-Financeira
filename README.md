@@ -15,6 +15,8 @@ A calculadora usa **o mesmo login do Fluxo de Caixa**: mesmo projeto Supabase e 
 
 A tela de entrar tem dois lados. Num fica a **capa**, que é só deste sistema: o nome, um título, uma frase, dois celulares com telas de verdade e uma figura. No outro, o **cartão de entrar**, igual em todos os sistemas. O visual é o `frontend/css/login.css`, uma **cópia idêntica em todos**: o que mudar num, copie pros outros. Os textos ficam no `index.html` (`class="auth__intro capa"`), e as imagens, em `frontend/img/login/`: `financeira-…` (`-1` é o celular da frente, `-2` o de trás, cada um no claro e no escuro, e `-figura`). Os celulares são fotos das telas: se uma delas mudar muito, troque o arquivo por uma foto nova, com o mesmo nome e o mesmo tamanho.
 
+No topo da página fica o botão **Acessar outros sistemas**, que leva para a página com todos os sistemas da Financial Experts (https://financialexperts.github.io/). Na tela estreita ele encurta para "Outros sistemas" e, depois de entrar, fica só o ícone. O visual dele é o `frontend/css/outros-sistemas.css`, também uma cópia idêntica em todos.
+
 Se a biblioteca do login não carregar (sem internet, por exemplo), aparece a tela "Não deu para carregar o login", com o botão de tentar de novo.
 
 ## As cinco calculadoras
@@ -86,6 +88,7 @@ frontend/
   js/session.js            roteamento por sessão: carregando, login ou calculadora
   img/                     logos e favicon
   css/login.css            a tela de entrar (a mesma em todos os sistemas)
+  css/outros-sistemas.css  o botão Acessar outros sistemas (o mesmo em todos)
   img/login/               as imagens da capa da tela de entrar
   img/link-*.jpg           a imagem da prévia do link (WhatsApp)
 backend/
